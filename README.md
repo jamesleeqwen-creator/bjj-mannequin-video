@@ -10,6 +10,8 @@ Lazy butterfly sweep, restyled from a live-action instructional clip. The blue m
 
 ![Lazy butterfly sweep mannequin example](examples/lazy-butterfly-sweep.gif)
 
+Second example: Kimura counter to armbar (vertical 768x1344), generated with start + end anchor images on a self-hosted open-weights motion-transfer model via Colab CLI: [examples/kimura-counter-armbar.mp4](examples/kimura-counter-armbar.mp4). The end anchor fixed the armbar finish; explicit no-text/no-watermark prompting removed background ghosting.
+
 ## How it works
 
 The workflow is built around capability roles rather than specific brands, so you can run it with whatever models you have access to. Each role below lists what capability is required, what the reference stack used, and how to substitute an equivalent.

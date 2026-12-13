@@ -57,6 +57,9 @@
 - Encode the trimmed clip at 24fps with no audio using ffmpeg, for example `ffmpeg -ss <start> -i src.mp4 -t <dur> -vf fps=24 -an -c:v libx264 -pix_fmt yuv420p driving.mp4`.
 
 - Extract the exact first frame of the trimmed clip for anchor editing using ffmpeg, for example `ffmpeg -i driving.mp4 -frames:v 1 f0.png`, taken from the trimmed clip itself so frame selection matches exactly.
+- Always extract and restyle the exact last frame as a second anchor image. The finish pose (armbar lock, sweep top position) is where generated motion most often fails to form; a fixed end anchor constrains it. Verified 2026-12-13: a Kimura-counter clip without an end anchor ended without the armbar formed; with the end anchor the trapped arm, wrist control, and leg pin matched the source.
+- For complex moves, add mid-action keyframe anchors (grip established, lift apex, mid-roll) up to the model's reference-image limit. Keyframe anchors constrain visible poses only; they cannot recover occluded limbs.
+- For longer or multi-phase techniques, generate in steps: split the driving clip by phase, fix start and end anchors per segment, feed each segment's generated last frame as the next segment's start anchor, verify contact per segment, then concatenate.
 
 ## Generate and QA the anchor image
 
@@ -145,6 +148,12 @@
 - When swapping the motion transfer model, confirm it accepts both a driving video and an anchor image, lets you retain and retrieve each take reliably, and holds contact continuity across two test takes on one clean 5 to 7 second sweep.
 
 - Keep local ffmpeg processing and strict frame-by-frame QA constant across every model stack, because tight trimming, contact-first QA, and 60fps normal-plus-slow assembly carry the quality bar regardless of vendor.
+
+
+- Prefer a CLI/runtime API over notebook web UI when available (e.g. official google-colab-cli: new --gpu, upload, exec, download, stop, usage). Notebook cells can hang after generation and burn GPU units; CLI sessions terminate cleanly. Verify the actual GPU model in-session before long runs, and stop the session immediately after download.
+- Prompt explicitly for a clean studio: pure black background, reflective black floor, absolutely no text, captions, watermark, letters, or wall. Verified: background wall/text ghosting disappeared after adding this.
+- Mid-action keyframe anchors help transitions but do not fix finish details. Verified: adding a leg-over-head mid anchor did not change the end pose; the finish is governed by the end anchor plus reference video.
+- Review with a second independent vision model and discuss disagreements before declaring success; a stricter second reviewer catches half-formed finishes (arm trapped but leg not pinning, arm not straight).
 
 ## Available connectors
 
