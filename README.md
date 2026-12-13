@@ -4,6 +4,12 @@ An agent skill that turns a live-action Brazilian Jiu-Jitsu instructional clip i
 
 The full instructions live in [SKILL.md](SKILL.md). This README is a summary.
 
+## Example
+
+Lazy butterfly sweep, restyled from a live-action instructional clip. The blue mannequin falls to the side, the butterfly hook lifts the gray mannequin, who rolls continuously over the blue body, and blue follows the same momentum into top side control. Full clip with slow-motion replay: [examples/lazy-butterfly-sweep.mp4](examples/lazy-butterfly-sweep.mp4) (1280x720, 60fps, 14.5 seconds).
+
+![Lazy butterfly sweep mannequin example](examples/lazy-butterfly-sweep.gif)
+
 ## How it works
 
 The workflow is built around capability roles rather than specific brands, so you can run it with whatever models you have access to. Each role below lists what capability is required, what the reference stack used, and how to substitute an equivalent.
